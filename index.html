@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"></html>
+<head>
+    <title>Happy Birthday Mum🥹🫶🏼❤️</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <!--Page 1-->
+    <section class="page active" id="page1">
+        <h1>Happy Birthday Mum❤️</h1>
+        <p>A special day for my special person🥹</p>
+        <button onclick="nextPage()">Next</button>
+    </section>
+
+    <!--Page 2-->
+    <section class="page" id="page2">
+        <h2>Memories😍😍🥰</h2>
+         <p>You've always been my always and forever.</p>
+        <img src="photo2.jpg" alt="photo1">
+        <img src="photo3.jpg" alt="photo2">
+        <button onclick="nextPage()">Next</button>
+        <button onclick="prevPage()">Back</button>
+    </section>
+
+    <!--Page 3-->
+    <section class="page" id="page3">
+        <h2>Thank you for being the awesome mum you are and always will be</h2>
+        <img src="photo4.jpg" alt="photo3">
+        <img src="photo5.jpg" alt="photo4">
+        <p>You've done so much for me in ways I can't express.</p>
+        <button onclick="nextPage()">Next</button>
+        <button onclick="prevPage()">Back</button>
+    </section>
+
+    <!--Page 4-->
+    <section class="page" id="page4">
+        <h2>One More Thing</h2>
+        <p>Which photo(s) captured the best moment for you during the past year?</p>
+        <input type="file" id="photoinput" accept="image/*"><br><br>
+        <textarea name="" id="commentinput" placeholder="Why was this moment your favourite?" rows="4" cols="30"></textarea><br>
+        <button onclick="displaymemory()">Save Memory</button>
+        <button onclick="prevPage()">Back</button>
+        <div id="memoryDisplay" style="display:none; margin-top:20px;">
+            <h3>Your Special Moment 💕</h3>
+            <img id="uploadedPhoto" style="width:200px; border-radius:10px;">
+            <p id="userComment"></p>
+    
+        </div>
+    </section>
+</body>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+    text-align: center;
+    margin: 0;
+    font-size: 20px;
+}
+
+/* THIS IS CRITICAL */
+.page {
+    display: none;
+    padding: 30px;
+}
+
+/* Alternating backgrounds */
+#page1 {
+    background-color: gainsboro; 
+    background:url(photo6.jpg) no-repeat center/cover; 
+    height: 200;
+    height: 90vh;
+}
+
+#page2 {
+    background-color: gray;
+}
+
+#page3 {
+    background-color:gray;
+}
+
+#page4 {
+    background-color:grey;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    background-color: #f8c8dc;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+img {
+    width: 90%;
+    max-width: 300px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.photo4{
+    width: 250px;
+
+}
+
+.photo5{
+    width: 250px;
+}
+</style>
+<script>
+    let currentPage = 1;
+    const totalPages = 4;
+
+    // Show a specific page
+    function showPage(pageNumber) {
+        // Hide ALL pages first
+        for (let i = 1; i <= totalPages; i++) {
+            document.getElementById("page" + i).classList.remove("active");
+        }
+
+        // Show selected page
+        document.getElementById("page" + pageNumber).classList.add("active");
+        currentPage = pageNumber;
+    }
+
+    // Next button
+    function nextPage() {
+        if (currentPage < totalPages) {
+            showPage(currentPage + 1);
+        }
+    }
+
+    // Back button
+    function prevPage() {
+        if (currentPage > 1) {
+            showPage(currentPage - 1);
+        }
+    }
+
+    // Upload + display memory
+    function displayMemory() {
+        const fileInput = document.getElementById("photoInput");
+        const comment = document.getElementById("commentInput").value;
+        const file = fileInput.files[0];
+
+        if (!file) {
+            alert("Please select a photo 😊");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            document.getElementById("uploadedPhoto").src = e.target.result;
+            document.getElementById("userComment").innerText =
+                comment || "❤️ A beautiful moment";
+
+            document.getElementById("memoryDisplay").style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+    }
+</script>
+</html>
